@@ -29,6 +29,8 @@ if(process.argv[2]==='new'){
 }
 const validAsset=path=>path.split('/').every(part=>/^[a-zA-Z0-9][a-zA-Z0-9_. -]*$/.test(part));
 const release=process.argv[2]==='--release';
+const origin='https://'+readFileSync('../CNAME','utf8').trim()+'/';
+const pageURL=path=>origin+path.replace(/(^|\/)index\.html$/,'$1');
 // profile.cv is a stable URL, never a source path for private files.
 if(!validAsset(person.cv)||!person.cv.startsWith('CV/'))throw Error('Invalid CV download path');
 const cvFile='media/'+person.cv;
@@ -78,8 +80,10 @@ function resources(pair,root){
   const renderer=pair==='projects'?`<script src="${versioned('strip.js')}" defer></script>`:'';
   return `<link rel="stylesheet" href="${versioned(pair+'.css')}">${renderer}<script src="${versioned(pair+'.js')}" defer></script>`;
 }
-function page(path,title,active,content,theme=''){
-  const root='../'.repeat(path.split('/').length-1);
+function page(path,title,active,content,theme='',meta={}){
+  const root=meta.root??'../'.repeat(path.split('/').length-1);
+  const fullTitle=(title?title+' — ':'')+person.name;
+  const description=meta.description||person.intro;
   const nav=Object.entries(sections).map(([folder,label])=>{
     const name=folder==='film'?'Film<span class="nav-full">&nbsp;&amp; Color</span>':e(label);
     return `<a ${active===folder?'aria-current="page"':''} aria-label="${e(label)}" href="${root}${folder}/"><span class="nav-word" aria-hidden="true"><span>${name}</span></span></a>`;
@@ -88,10 +92,22 @@ function page(path,title,active,content,theme=''){
   files.set(path,`<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-${release?'':'<meta name="robots" content="noindex,nofollow">'}
+${release&&!meta.noindex?'':'<meta name="robots" content="noindex,nofollow">'}
+<meta name="description" content="${e(description)}">
+${meta.noindex?'':`<link rel="canonical" href="${pageURL(path)}">
+<meta property="og:type" content="${meta.type||'website'}">
+<meta property="og:site_name" content="${e(person.name)}">
+<meta property="og:title" content="${e(fullTitle)}">
+<meta property="og:description" content="${e(description)}">
+<meta property="og:url" content="${pageURL(path)}">
+<meta property="og:image" content="${origin}${socialImage}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${e(person.openingAlt)}">
+<meta name="twitter:card" content="summary_large_image">`}${meta.jsonld?`
+<script type="application/ld+json">${JSON.stringify(meta.jsonld).replaceAll('<','\\u003c')}</script>`:''}
 <link rel="icon" href="${root}favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/svg+xml" href="${root}favicon.svg" sizes="any">
-<title>${title?e(title)+' — ':''}${e(person.name)}</title>
+<title>${e(fullTitle)}</title>
 ${theme==='home'?'<link rel="preload" as="font" type="font/woff2" href="media/inter-tight.woff2" crossorigin>':''}
 ${resources('site',root)}
 ${theme==='home'?resources('cinema',root):''}
@@ -140,6 +156,7 @@ function card(p,root){
   return `<a href="${root}${p.url}" class="card"><div class="frame">${image(p,root,'loading="lazy"')}</div>
   <div class="smallrow micro"><span>${e(p.area)}</span><span>${date(p)}</span></div><h3>${e(p.title)} <span>↗</span></h3><p>${e(p.summary)}</p></a>`;
 }
+const socialImage=media('social.jpg');
 const homeClip=/\.(mp4|mov|webm)$/i.test(person.opening);
 // Project loop posters have solid margins that can extend to fit the frame.
 const posters=new Map([
@@ -176,7 +193,12 @@ page('index.html','','home',`
       Scroll <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m2 3 8 8 8-8M2 9l8 8 8-8"/></svg> Down
     </button>
   </div>
-</section></div>`,'home');
+</section></div>`,'home',{jsonld:{
+  '@context':'https://schema.org','@type':'Person',name:person.name,url:origin,email:'mailto:'+person.email,
+  image:origin+media(variant('portrait',800)),description:person.intro,
+  alumniOf:{'@type':'CollegeOrUniversity',name:'Iowa State University'},
+  sameAs:[...person.links.map(([,url])=>url),...(person.scholar?[person.scholar]:[])]
+}});
 const filters=[...new Set(projects.map(p=>p.area))].sort();
 const years=[...new Set(projects.map(date))];
 const initial=projects.find(p=>p.slug===person.indexPreview)||projects[0];
@@ -214,7 +236,7 @@ function projectDeck(){
 }
 page('projects/index.html','Projects','projects',`${projectDeck()}<section id="catalog" class="pad">
 <a class="to-deck micro" href="./" hidden>← Project loop</a>
-<div class="head"><h1>Projects<sup>${n(projects.length)}</sup></h1>${star}</div>
+<div class="head"><h1>Projects<sup><span class="sr"> (</span>${n(projects.length)}<span class="sr"> projects)</span></sup></h1>${star}</div>
 <div class="tools">
 <div class="filters" role="group" aria-label="Project category">${['All',...filters].map((v,i)=>`<button aria-pressed="${!i}" data-category="${e(i?v:'')}">${e(v)}</button>`).join('')}</div>
 <div class="find">
@@ -227,7 +249,7 @@ page('projects/index.html','Projects','projects',`${projectDeck()}<section id="c
 <div class="browse"><div class="items">${projects.map((p,i)=>`<a href="../${p.url}" class="item ${p===initial?'active':''}" data-id="${p.slug}" data-area="${e(p.area)}" data-year="${date(p)}" data-search="${e([p.title,p.area,p.role,p.status,p.summary,...(p.tools||[])].join(' '))}">
 <div class="frame">${image(p,'../','loading="lazy"','auto, (max-width: 380px) 90vw, (max-width: 1050px) 44vw, 30vw')}</div><small class="micro">${n(i+1)}</small><span class="itemtitle">${e(p.title)}</span><span class="cat">${e(p.area)}</span><time class="micro">${date(p)}</time><span class="arrow">↗</span></a>`).join('')}
 <div id="empty" hidden><h2>No matching projects</h2><p>Try a different title, tool or year.</p></div></div>
-<aside aria-label="Project preview">${projects.map(preview).join('')}</aside></div></section>`);
+<aside aria-label="Project preview">${projects.map(preview).join('')}</aside></div></section>`,'',{description:`Software projects by ${person.name}: ${filters.join(', ').toLowerCase()}.`});
 for(const folder of ['research','film']){
   const all=collection(folder),film=folder==='film',title=types[folder];
   const feature=all[0];
@@ -240,7 +262,7 @@ for(const folder of ['research','film']){
 ${comparison(person.homeCovers.film,person.homeCovers.film,'../',true)}
 <div class="smallrow"><span>Drag the divider to compare the two looks.</span><label class="under">Try a still<input type="file" accept="image/*" id="sample"></label><button id="undo" hidden>Reset</button></div>
 <p id="notice" role="status">Any image you try stays in this tab.</p>`:'';
-  page(folder+'/index.html',title,folder,`<section class="pad"><div class="head"><h1>${title}</h1>${star}</div>${featured||(film?sample:'<p>Research notes are coming soon.</p>')}</section>`)
+  page(folder+'/index.html',title,folder,`<section class="pad"><div class="head"><h1>${title}</h1>${star}</div>${featured||(film?sample:'<p>Research notes are coming soon.</p>')}</section>`,'',{description:feature?feature.summary:`${title} by ${person.name}.`})
 }
 function comparison(before,after,root,demo=false){
   const frame=(path,alt)=>photo(path,root,alt,demo?'':'loading="lazy"','(max-width: 740px) 160vw, 94vw');
@@ -249,7 +271,7 @@ function comparison(before,after,root,demo=false){
 page('about/index.html','About','about',`<section class="pad"><div class="head"><h1>About</h1>${star}</div>
 <div class="about">${photo(variant('portrait',800),'../',person.name,'fetchpriority="high"','(max-width: 740px) 90vw, 36vw')}
 <div><div class="line micro"><span>Meghasyam Peddireddy</span></div><h2>${e(person.intro)}</h2><p>${e(person.about)}</p><div class="links" id="cv"><a class="under" href="../projects/">Browse projects →</a>${profileLinks('../',true)}</div></div></div>
-<div class="background" id="experience"><h2>Background</h2>${person.background.map(([year,role,place])=>`<div><span class="micro">${e(year)}</span><h3>${e(role)}</h3><p>${e(place)}</p></div>`).join('')}</div></section>`);
+<div class="background" id="experience"><h2>Background</h2>${person.background.map(([year,role,place])=>`<div><span class="micro">${e(year)}</span><h3>${e(role)}</h3><p>${e(place)}</p></div>`).join('')}</div></section>`,'',{description:person.about});
 
 
 for(const item of entries){
@@ -272,7 +294,7 @@ for(const item of entries){
   <div class="notes">${(sections||[]).filter(s=>s[0]&&s[1]).map(([key,value])=>`<section><h3>${e(key)}</h3><p>${e(value)}</p></section>`).join('')}</div>
   <div class="line micro"><a data-back href="${back}">← Back to ${trail}</a>${list.length>1?'<span>Next in '+trail+'</span>':''}</div>
   ${list.length>1?`<a class="next" href="../../${next.url}"><span>${e(next.title)} ↗</span>${image(next,'../../','loading="lazy"','clamp(92px, 16vw, 340px)')}</a>`:''}
-  </article>`);
+  </article>`,'',{description:summary,type:'article'});
 }
 const icon=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" color="#fff9ed">
 <rect width="128" height="128" rx="24" fill="#090710"/>
@@ -280,7 +302,16 @@ ${mark.replace('<svg ','<svg x="8" y="40" width="112" height="48" ')}
 </svg>`;
 files.set('favicon.svg',icon);
 files.set('favicon.ico',readFileSync('favicon.ico'));
-files.set('robots.txt',release?'User-agent: *\nAllow: /\n':'User-agent: *\nDisallow: /\n');
+files.set('robots.txt',release?`User-agent: *\nAllow: /\nSitemap: ${origin}sitemap.xml\n`:'User-agent: *\nDisallow: /\n');
+// Served for any missing path, so links are root-relative.
+page('404.html','Page not found','',`<section class="pad"><div class="head"><h1>Not found</h1>${star}</div>
+<div class="abstract"><h2>This page moved or never existed.</h2><div class="links" style="margin-top:1.5em"><a class="under" href="/">Home →</a><a class="under" href="/projects/">Projects →</a></div></div></section>`,'',{root:'/',noindex:true,description:'Page not found.'});
+const indexed=[...files.keys()].filter(path=>path.endsWith('index.html'));
+files.set('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${indexed.map(path=>`<url><loc>${pageURL(path)}</loc></url>`).join('\n')}
+</urlset>
+`);
 
 // Preserve inbound links from the original site, including its uppercase directory.
 // A zero-delay refresh works on static hosting and when JavaScript is disabled.
@@ -291,7 +322,7 @@ function redirect(path,root,target){
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="refresh" content="0;url=${href}">
-<link rel="canonical" href="${href}">
+<link rel="canonical" href="${e(origin+target)}">
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(icon)}" type="image/svg+xml">
 <title>Projects — ${e(person.name)}</title></head>
 <body><main><a href="${href}">Continue to Projects</a></main></body></html>`);
