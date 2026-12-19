@@ -3,6 +3,7 @@ import {fileURLToPath} from 'node:url';
 import {dirname,join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {readPublicCV} from './public-cv.mjs';
+import {families,variant} from './responsive.mjs';
 process.chdir(dirname(fileURLToPath(import.meta.url)));
 const out='../site', files=new Map(), assets=new Set();
 const load=name=>JSON.parse(readFileSync(name,'utf8'));
@@ -91,6 +92,7 @@ ${release?'':'<meta name="robots" content="noindex,nofollow">'}
 <link rel="icon" href="${root}favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/svg+xml" href="${root}favicon.svg" sizes="any">
 <title>${title?e(title)+' — ':''}${e(person.name)}</title>
+${theme==='home'?'<link rel="preload" as="font" type="font/woff2" href="media/inter-tight.woff2" crossorigin>':''}
 ${resources('site',root)}
 ${theme==='home'?resources('cinema',root):''}
 ${path==='projects/index.html'?resources('projects',root):''}
@@ -103,9 +105,36 @@ ${path==='projects/index.html'?resources('projects',root):''}
 <div class="line end"><span>${e(person.name)}</span><div class="links">${profileLinks(root)}</div></div></footer>
 </body></html>`);
 }
-function image(p,root,extra=''){
+function srcset(name,root,format='webp'){
+  return families[name].widths.map(width=>
+    `${root}${media(variant(name,width,format))} ${width}w`
+  ).join(', ');
+}
+function photo(path,root,alt,extra,sizes){
+  const match=/^responsive\/([a-z-]+)-(\d+)\.webp$/.exec(path);
+  let responsive='';
+  if(match&&Object.hasOwn(families,match[1])){
+    const [,name,width]=match;
+    const height=Math.round(Number(width)/families[name].ratio);
+    responsive=` width="${width}" height="${height}" srcset="${srcset(name,root)}" sizes="${sizes}"`;
+  }
+  return `<img src="${root}${media(path)}" alt="${e(alt)}"${responsive} ${extra} decoding="async">`;
+}
+function openingPhoto(){
+  const wide='monument-valley',tall='monument-valley-tall';
+  const sizes='max(100vw, 178vh)';
+  const img=photo(person.opening,'',person.openingAlt,'fetchpriority="high"',sizes);
+  if(person.opening!==variant(wide,1280))return img;
+  return `<picture>
+    <source media="(max-aspect-ratio: 2/3)" type="image/avif" srcset="${srcset(tall,'','avif')}" sizes="67vh">
+    <source media="(max-aspect-ratio: 2/3)" type="image/webp" srcset="${srcset(tall,'')}" sizes="67vh">
+    <source type="image/avif" srcset="${srcset(wide,'','avif')}" sizes="${sizes}">
+    ${img}
+  </picture>`;
+}
+function image(p,root,extra='loading="lazy"',sizes='(max-width: 740px) 90vw, 44vw'){
   if(!p.cover)return `<span class="type-cover" aria-hidden="true">${e(p.title.slice(0,2))}</span>`;
-  return `<img ${extra} src="${root}${media(p.cover)}" alt="${e(p.alt||'')}" decoding="async">`;
+  return photo(p.cover,root,p.alt||'',extra,sizes);
 }
 function card(p,root){
   return `<a href="${root}${p.url}" class="card"><div class="frame">${image(p,root,'loading="lazy"')}</div>
@@ -121,13 +150,13 @@ const posters=new Map([
 const arrow=`<svg class="out-arrow" aria-hidden="true" viewBox="0 0 28 28"><path d="M2 26 26 2M3 2h23v23"/></svg>`;
 const homeTiles=Object.entries(sections).map(([folder,title])=>`
   <a class="tile" href="${folder}/index.html">
-    <div class="still"><img src="${media(person.homeCovers[folder])}" alt="" decoding="async"></div>
+    <div class="still">${photo(person.homeCovers[folder],'','','loading="lazy" fetchpriority="low"','(max-width: 740px) 90vw, 50vw')}</div>
     <h3>${e(title)} ${arrow}</h3>
   </a>`).join('');
 page('index.html','','home',`
 <div class="atmosphere" aria-hidden="true"></div>
 <div class="opening"><section class="hero">
-  ${homeClip?`<video playsinline muted loop preload="metadata" src="${media(person.opening)}"></video><button id="movie">Play clip</button>`:`<img alt="${e(person.openingAlt)}" src="${media(person.opening)}" fetchpriority="high">`}
+  ${homeClip?`<video playsinline muted loop preload="metadata" src="${media(person.opening)}"></video><button id="movie">Play clip</button>`:openingPhoto()}
   <div class="intro">
     <h1><span>${e(person.name.split(' ')[0])}</span><br><span>${e(person.name.split(' ').slice(1).join(' '))}</span></h1>
     <div><a href="projects/index.html">Software</a> <i>/</i> <a href="research/index.html">Research</a> <i>/</i> <a href="film/index.html">Film &amp; Color</a></div>
@@ -138,7 +167,7 @@ page('index.html','','home',`
     <a href="#contact">Contact ↓</a>
   </div>
 </section></div>
-<section id="selected" aria-labelledby="work-title">
+<div id="work"><section id="selected" aria-labelledby="work-title">
   <h2 id="work-title">Explore</h2>
   <div class="reel">
     <p class="statement">${e(person.intro)}</p>
@@ -147,12 +176,12 @@ page('index.html','','home',`
       Scroll <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m2 3 8 8 8-8M2 9l8 8 8-8"/></svg> Down
     </button>
   </div>
-</section>`,'home');
+</section></div>`,'home');
 const filters=[...new Set(projects.map(p=>p.area))].sort();
 const years=[...new Set(projects.map(date))];
 const initial=projects.find(p=>p.slug===person.indexPreview)||projects[0];
 function preview(p){
-  return `<a href="../${p.url}" class="preview" data-id="${p.slug}" ${initial!==p?'hidden':''}><div class="frame">${image(p,'../',initial===p?'fetchpriority="high"':'loading="lazy"')}<span class="mark">↗</span></div>
+  return `<a href="../${p.url}" class="preview" data-id="${p.slug}" ${initial!==p?'hidden':''}><div class="frame">${image(p,'../')}<span class="mark">↗</span></div>
   <div class="smallrow micro"><span>${e(p.status||p.area)}</span><span>${e(p.caption)}</span></div>
   <h2>${e(p.title)}</h2><p>${e(p.summary)}</p></a>`;
 }
@@ -166,7 +195,7 @@ function projectDeck(){
     <div class="turntable">
       <canvas aria-hidden="true" hidden></canvas>
       ${projects.map(p=>`<a class="panel" data-slug="${p.slug}" data-title="${e(p.title)}" data-area="${e(p.area)}" data-date="${date(p)}" href="../${p.url}" aria-label="Open ${e(p.title)}" draggable="false" hidden>
-        ${image(p,'../','draggable="false" loading="lazy"'+(posters.has(p.cover)?' class="poster"':''))}
+        ${image(p,'../','draggable="false" loading="lazy"'+(posters.has(p.cover)?' class="poster"':''),'(max-width: 760px) 74vw, 60vw')}
       </a>`).join('')}
     </div>
     <div class="deck-text" aria-live="polite" aria-atomic="true">
@@ -196,29 +225,29 @@ page('projects/index.html','Projects','projects',`${projectDeck()}<section id="c
 </div></div>
 <div class="result"><span aria-live="polite" class="micro" id="count"></span><button id="clear" hidden>Clear filters ×</button></div>
 <div class="browse"><div class="items">${projects.map((p,i)=>`<a href="../${p.url}" class="item ${p===initial?'active':''}" data-id="${p.slug}" data-area="${e(p.area)}" data-year="${date(p)}" data-search="${e([p.title,p.area,p.role,p.status,p.summary,...(p.tools||[])].join(' '))}">
-<div class="frame">${image(p,'../','loading="lazy"')}</div><small class="micro">${n(i+1)}</small><span class="itemtitle">${e(p.title)}</span><span class="cat">${e(p.area)}</span><time class="micro">${date(p)}</time><span class="arrow">↗</span></a>`).join('')}
+<div class="frame">${image(p,'../','loading="lazy"','auto, (max-width: 380px) 90vw, (max-width: 1050px) 44vw, 30vw')}</div><small class="micro">${n(i+1)}</small><span class="itemtitle">${e(p.title)}</span><span class="cat">${e(p.area)}</span><time class="micro">${date(p)}</time><span class="arrow">↗</span></a>`).join('')}
 <div id="empty" hidden><h2>No matching projects</h2><p>Try a different title, tool or year.</p></div></div>
 <aside aria-label="Project preview">${projects.map(preview).join('')}</aside></div></section>`);
 for(const folder of ['research','film']){
   const all=collection(folder),film=folder==='film',title=types[folder];
   const feature=all[0];
-  const featured=feature?`<article class="feature"><a class="frame" href="../${feature.url}" aria-label="View ${e(feature.title)}">${image(feature,'../')}</a>
+  const featured=feature?`<article class="feature"><a class="frame" href="../${feature.url}" aria-label="View ${e(feature.title)}">${image(feature,'../','fetchpriority="high"')}</a>
 <div><div class="line micro"><span>${e(feature.area)}</span><span>${date(feature)}</span></div><h2><a href="../${feature.url}">${e(feature.title)} ↗</a></h2>
 <p>${e(feature.summary)}</p><p class="byline">${e(feature.paper||feature.role)}</p>
 <div class="links"><a class="under" href="../${feature.url}">${film?'View film':'Read research notes'} →</a>${links(feature.links?.slice(0,1))}</div></div></article>
 <div class="selection more">${all.slice(1).map(p=>card(p,'../')).join('')}</div>`:'';
-  const sampleFrame=film&&!feature?'../'+media(person.homeCovers.film):'';
-  const sample=`<div class="line micro"><span>Color study · Sample still</span><span>Simulated grade</span></div>
-${comparison(sampleFrame,sampleFrame,true)}
+  const sample=film&&!feature?`<div class="line micro"><span>Color study · Sample still</span><span>Simulated grade</span></div>
+${comparison(person.homeCovers.film,person.homeCovers.film,'../',true)}
 <div class="smallrow"><span>Drag the divider to compare the two looks.</span><label class="under">Try a still<input type="file" accept="image/*" id="sample"></label><button id="undo" hidden>Reset</button></div>
-<p id="notice" role="status">Any image you try stays in this tab.</p>`;
+<p id="notice" role="status">Any image you try stays in this tab.</p>`:'';
   page(folder+'/index.html',title,folder,`<section class="pad"><div class="head"><h1>${title}</h1>${star}</div>${featured||(film?sample:'<p>Research notes are coming soon.</p>')}</section>`)
 }
-function comparison(before,after,demo=false){
-  return `<div class="split ${demo?'demo':''}"><img src="${after}" alt="Graded frame"><img src="${before}" alt="Original frame"><span>Before</span><span>After</span><i></i><input aria-label="Compare original and graded frames" type="range" min="0" max="100" value="45"></div>`;
+function comparison(before,after,root,demo=false){
+  const frame=(path,alt)=>photo(path,root,alt,demo?'':'loading="lazy"','(max-width: 740px) 160vw, 94vw');
+  return `<div class="split ${demo?'demo':''}">${frame(after,'Graded frame')}${frame(before,'Original frame')}<span>Before</span><span>After</span><i></i><input aria-label="Compare original and graded frames" type="range" min="0" max="100" value="45"></div>`;
 }
 page('about/index.html','About','about',`<section class="pad"><div class="head"><h1>About</h1>${star}</div>
-<div class="about"><img src="../${media('portrait.webp')}" alt="Meghasyam Peddireddy">
+<div class="about">${photo(variant('portrait',800),'../',person.name,'fetchpriority="high"','(max-width: 740px) 90vw, 36vw')}
 <div><div class="line micro"><span>Meghasyam Peddireddy</span></div><h2>${e(person.intro)}</h2><p>${e(person.about)}</p><div class="links" id="cv"><a class="under" href="../projects/index.html">Browse projects →</a>${profileLinks('../',true)}</div></div></div>
 <div class="background" id="experience"><h2>Background</h2>${person.background.map(([year,role,place])=>`<div><span class="micro">${e(year)}</span><h3>${e(role)}</h3><p>${e(place)}</p></div>`).join('')}</div></section>`);
 
@@ -231,7 +260,7 @@ for(const item of entries){
   const back=folder==='projects'?'../index.html?slide='+item.slug:'../index.html';
   const titleBlock=`<div class="line micro trail"><a data-back href="${back}">← ${trail}</a><span>${e(area)} &nbsp; / &nbsp; ${date(item)}</span></div>
   <div class="head ${title.length>16?'long':''}"><h1>${e(title)}</h1>${star}</div>`;
-  const fig=item.video?`<video controls playsinline preload="metadata" ${item.cover?'poster="../../'+media(item.cover)+'"':''} src="../../${media(item.video)}"></video>`:image(item,'../../');
+  const fig=item.video?`<video controls playsinline preload="metadata" ${item.cover?'poster="../../'+media(item.cover)+'"':''} src="../../${media(item.video)}"></video>`:image(item,'../../','loading="lazy"','94vw');
   const frame=item.cover||item.video?`<figure>${fig}<figcaption class="smallrow micro"><span>${e(item.caption)}</span><span>${e(item.status||role)}</span></figcaption></figure>`:'';
   page(item.url,title,folder,`<article class="pad detail">
   ${titleBlock}
@@ -239,10 +268,10 @@ for(const item of entries){
   <div class="meta">${[item.status&&['Status',item.status],['Role',role],tools?.length&&['Tools',tools?.join(' · ')],item.paper&&['Paper',item.paper],item.authors?.length&&['Authors',item.authors?.join(', ')]].filter(Boolean).map(([k,v])=>`<div><span class="micro">${k}</span>${e(v)}</div>`).join('')}
   <div class="links">${links(resources)}</div></div></div>
   ${frame}
-  ${item.before?comparison('../../'+media(item.before),'../../'+media(item.after)):''}
+  ${item.before?comparison(item.before,item.after,'../../'):''}
   <div class="notes">${(sections||[]).filter(s=>s[0]&&s[1]).map(([key,value])=>`<section><h3>${e(key)}</h3><p>${e(value)}</p></section>`).join('')}</div>
   <div class="line micro"><a data-back href="${back}">← Back to ${trail}</a>${list.length>1?'<span>Next in '+trail+'</span>':''}</div>
-  ${list.length>1?`<a class="next" href="../../${next.url}"><span>${e(next.title)} ↗</span>${image(next,'../../')}</a>`:''}
+  ${list.length>1?`<a class="next" href="../../${next.url}"><span>${e(next.title)} ↗</span>${image(next,'../../','loading="lazy"','clamp(92px, 16vw, 340px)')}</a>`:''}
   </article>`);
 }
 const icon=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" color="#fff9ed">
@@ -251,6 +280,7 @@ ${mark.replace('<svg ','<svg x="8" y="40" width="112" height="48" ')}
 </svg>`;
 files.set('favicon.svg',icon);
 files.set('favicon.ico',readFileSync('favicon.ico'));
+files.set('robots.txt',release?'User-agent: *\nAllow: /\n':'User-agent: *\nDisallow: /\n');
 
 // Preserve inbound links from the original site, including its uppercase directory.
 // A zero-delay refresh works on static hosting and when JavaScript is disabled.
@@ -281,7 +311,7 @@ for(const [old,slug] of Object.entries(legacyProjects)){
   const project=projects.find(item=>item.slug===slug);
   redirect('Projects/'+old+'.html','../',project?.url??'projects/index.html');
 }
-for(const file of ['inter-tight.ttf','instrument-serif.ttf','inter-tight-OFL.txt','instrument-serif-OFL.txt'])media(file);
+for(const file of ['inter-tight.woff2','instrument-serif.woff2','inter-tight-OFL.txt','instrument-serif-OFL.txt'])media(file);
 const manifest='.generated.json';
 const generated=[...files.keys(),...[...assets].map(name=>'media/'+name)];
 const prev=existsSync(join(out,manifest))?load(join(out,manifest)):[];

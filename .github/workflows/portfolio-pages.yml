@@ -1,23 +1,18 @@
 name: Publish portfolio to Pages
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
-    inputs:
-      approved:
-        type: boolean
-        description: Publish the reviewed site and its approved public CV
-        required: true
-        default: false
 
 permissions: {}
 
 concurrency:
-  group: portfolio-pages
+  group: pages
   cancel-in-progress: false
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/main' && inputs.approved
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -27,7 +22,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
-          node-version: 24
+          node-version: '24.24.0'
           package-manager-cache: false
       - name: Build the catalog in a fresh output directory
         run: |

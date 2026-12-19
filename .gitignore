@@ -14,6 +14,7 @@ out/
 
 # The catalog builds the Pages artifact locally and in CI.
 /site/
+/experiments/
 /Portfolio-preview.zip
 
 # Private documents stay local. Only the selected public PDF belongs in the catalog.

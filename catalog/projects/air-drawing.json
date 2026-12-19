@@ -9,7 +9,7 @@
     "CNN–LSTM",
     "Kalman filtering"
   ],
-  "cover": "gesture.png",
+  "cover": "responsive/gesture-960.webp",
   "caption": "Concept artwork",
   "summary": "How can a computer recognize a sketch drawn in midair?",
   "sections": [
