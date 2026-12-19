@@ -77,7 +77,7 @@ if(catalog){
     }
     const filtering=!!(year.value||category||query.value.trim());
     show(matches.includes(pick)&&!filtering?pick:matches[0]);
-    for(const a of [...results,...previews])a.href='../projects/'+a.dataset.id+'/index.html'+suffix;
+    for(const a of [...results,...previews])a.href='../projects/'+a.dataset.id+'/'+suffix;
     for(const b of filters)b.setAttribute('aria-pressed',b.dataset.category===category);
     for(const b of views)b.setAttribute('aria-pressed',b.dataset.layout===view);
     catalog.classList.toggle('grid',view==='grid'&&!!matches.length);
