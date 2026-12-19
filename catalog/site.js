@@ -118,12 +118,16 @@ if(one('[data-back]')&&params.has('loop')){
 for(const slider of all('.split input'))slider.oninput=()=>slider.parentNode.style.setProperty('--cut',slider.value+'%');
 const pickFile=one('#sample');
 if(pickFile){
-  const frames=all('.split img'),src=frames[0].src,notice=one('#notice'),note=notice.textContent,undo=one('#undo');
+  const frames=all('.split img'),notice=one('#notice'),note=notice.textContent,undo=one('#undo');
+  const originals=frames.map(img=>({src:img.src,srcset:img.srcset}));
   let url='',seq=0;
   function display(value){
     if(url)URL.revokeObjectURL(url);
     url=value;
-    frames.forEach(img=>img.src=url||src);
+    frames.forEach((img,i)=>{
+      img.srcset=url?'':originals[i].srcset;
+      img.src=url||originals[i].src;
+    });
     notice.textContent=url?'Local preview with a simulated grade. Reload to reset.':note;
     undo.hidden=!url;
   }

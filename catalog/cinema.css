@@ -5,6 +5,7 @@ html:has(body.home){background:#090710}
   content:"";position:absolute;inset:0 calc(-1 * var(--m)) -20%;
   background:linear-gradient(#09061091,#09061052 50%,transparent);z-index:-1;pointer-events:none
 }
+.home:not(.parallax) .nav:before{bottom:0;background:var(--night)}
 .home footer a:hover,.home button:hover,.home .line>span:first-child{color:var(--accent)}
 .home .hero{height:100dvh}
 .intro h1 span{display:inline-block}
@@ -31,7 +32,7 @@ html:has(body.home){background:#090710}
 }
 
 /* In normal flow the same anchors are a complete, motion-free directory. */
-#selected{scroll-margin-top:var(--bar)}
+#work,#selected{scroll-margin-top:var(--bar)}
 #work-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .reel{
   position:relative;display:grid;grid-template-columns:1fr 1fr;
@@ -73,11 +74,14 @@ html:has(body.home){background:#090710}
   position:fixed;inset:0;overflow:clip;will-change:transform;isolation:isolate
 }
 .parallax .hero{z-index:2;transform-origin:center}
-.parallax #selected{height:475svh;scroll-margin:0}
+.parallax #work,.parallax #selected{scroll-margin:0}
+.parallax #selected{height:475svh}
 .parallax .reel{
   display:block;z-index:1;padding:0;pointer-events:none;
   mask-image:linear-gradient(transparent calc(var(--bar) * .62),black var(--bar))
 }
+/* Fixed tiles sit in the viewport even while the opening shot hides them. */
+.parallax .reel:not(.ready) .still img{display:none}
 .parallax .statement{
   position:absolute;left:6%;top:calc(var(--bar) + 4svh);max-width:17ch;
   font-size:min(3.35vw,6svh);will-change:transform,opacity

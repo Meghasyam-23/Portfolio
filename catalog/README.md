@@ -58,9 +58,9 @@ The [approved public CV](public/Meghasyam_Peddireddy_CV_Public.pdf) supplies bot
 
 Both preview and release builds check the PDF against the SHA-256 digest in [public-cv.mjs](public-cv.mjs). For a future public CV, review the new document and its metadata first. Replace the public file, run `shasum -a 256 public/Meghasyam_Peddireddy_CV_Public.pdf` from this folder and update the approved digest. Rebuild and run the site check from the checkout root to verify both downloads.
 
-The [manual Pages workflow](../.github/workflows/portfolio-pages.yml) runs only when explicitly dispatched on `main` with publication confirmed. It builds with `--release` into a fresh `site/` directory and checks the generated paths before uploading that directory.
+The [Pages workflow](../.github/workflows/portfolio-pages.yml) runs on pushes to `main` and on manual dispatch. With Node 24.24.0 it builds with `--release` into a fresh `site/` directory, checks the release and uploads just that directory. Responsive media and subset fonts are checked in. CI needs no asset tools or package install.
 
-The workflow has no push trigger. Switching the [Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) to GitHub Actions and publishing require separate owner approval. Retain the existing custom domain. The older root site is separate from this build.
+The owner selects GitHub Actions as the [Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) and retains the custom domain. If the first push occurred before that switch, dispatch the workflow on `main` after switching. The older root HTML is separate from this build.
 
 ## Preview notes
 

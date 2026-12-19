@@ -4,7 +4,7 @@
   "area": "Compiler research",
   "role": "Co-author · LLM reasoning",
   "tools": ["MLIR", "Python", "Model evaluation", "Docker"],
-  "cover": "glass.png",
+  "cover": "responsive/glass-960.webp",
   "caption": "Concept artwork",
   "summary": "Can a model tell two programs apart and still get their outputs wrong?",
   "paper": "MLIRBench — A Benchmark and Dataset for Compiler and Hardware-Aware Reasoning",

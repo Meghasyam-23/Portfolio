@@ -4,14 +4,14 @@
   "scholar": "https://scholar.google.com/citations?user=nkWQVPoAAAAJ&hl=en&oi=ao",
   "intro": "I build software, study how AI reads code, and shoot and color grade films.",
   "about": "I studied computer science at Iowa State University, with minors in data science and applied artificial intelligence. I like working on problems I can see in motion, from a hand sketching in midair to an app picking up where a workout left off.",
-  "opening": "Hero/Monument-Valley-Hero -5K.webp",
+  "opening": "responsive/monument-valley-1280.webp",
   "openingCaption": "Monument Valley",
   "openingAlt": "Meghasyam Peddireddy in front of the sunlit road and sandstone buttes of Monument Valley.",
   "homeCovers": {
-    "projects": "gesture.png",
-    "research": "glass.png",
-    "film": "Hero/Monument-Valley-Hero -5K.webp",
-    "about": "portrait.webp"
+    "projects": "responsive/gesture-960.webp",
+    "research": "responsive/glass-960.webp",
+    "film": "responsive/monument-valley-1280.webp",
+    "about": "responsive/portrait-800.webp"
   },
   "indexPreview": "air-drawing",
   "cv": "CV/Meghasyam-Peddireddy-CV.pdf",

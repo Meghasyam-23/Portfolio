@@ -11,7 +11,7 @@ followLegacyAnchor();
 window.addEventListener('hashchange',followLegacyAnchor);
 
 function homeMotion(){
-  const opening=one('.opening'),hero=one('.hero'),photo=one('.hero>img,.hero>video');
+  const opening=one('.opening'),hero=one('.hero'),photo=one('.hero img,.hero>video');
   const intro=one('.intro'),name=all('.intro h1 span'),foot=one('.herofoot');
   const work=one('#selected'),reel=one('.reel'),statement=one('.statement');
   const sky=one('.atmosphere'),advance=one('.advance'),bar=one('.nav');
@@ -82,6 +82,7 @@ function homeMotion(){
     draw(position);
   }
   function draw(y){
+    if(y>0&&!reel.classList.contains('ready'))reel.classList.add('ready');
     const departure=clamp(y/start);
     const time=(y-start)/step-lead;
     const zoom=ease((time+lead)/lead);

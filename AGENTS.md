@@ -6,15 +6,16 @@ Repository: https://github.com/Meghasyam-23/Portfolio
 
 ## Source and preview
 
-- The site uses static HTML, CSS and vanilla JavaScript. Serve the checkout root with `python3 -m http.server 8765 --bind 127.0.0.1` and open `http://127.0.0.1:8765/`. Root-relative links require an origin-root preview.
-- `index.html` contains the homepage, inline styles and canvas animation. `projects.html` lists the case studies in `Projects/`. Shared assets are `styles-new.css`, `styles-project.css` and `main-new.js`.
-- `photos/` and `assets/images/` hold portraits. `assets/Data/` holds public documents. Preserve case-sensitive URLs, downloads and public asset paths, or supply tested replacements for old links.
+- The redesign lives in `catalog/`. From this repository root, run `node catalog/build.mjs` and `node scripts/check-site.mjs`. Serve the generated directory with `python3 -m http.server 8765 --bind 127.0.0.1 --directory site` and open `http://127.0.0.1:8765/`.
+- The existing root HTML, `Projects/`, `photos/` and `assets/` belong to the previous site. Preserve those files and legacy inbound paths. The redesign generates its own redirect pages and a compatibility PDF path.
+- Both builds use the approved PDF in `catalog/public/`, verified by `catalog/public-cv.mjs`. Keep `catalog/media/CV/`, `experiments/` and `site/` local and out of Git. Track the prepared WebP, AVIF and WOFF2 files used by the generator. See `catalog/media/README.md` for regeneration.
 
 ## Git and publication
 
 - Start in the development checkout. Check `git rev-parse --show-toplevel` and `git status -sb` before editing. Preserve existing local changes.
 - Keep `baseline/production-2026-12-01` as the production checkpoint and `recovery/xv6-case-study` as the recovered snapshot. Use `redesign/portfolio` or a topic branch based on it for redesign work.
-- GitHub Pages publishes from `main`. Pushes, releases and changes to `CNAME`, DNS or Pages settings require explicit owner approval. Keep previews local or on a separate origin.
+- Run `node scripts/check-git.mjs` from this checkout to verify the Git root, identity format and staged scope without printing credentials. Avoid raw identity fields from historic commits.
+- The Pages workflow publishes on pushes to `main` and on manual dispatch. It builds and checks the release on Node 24.24.0, then uploads only `site/`. See `catalog/README.md`. Pushes, releases and changes to `CNAME`, DNS or Pages settings require explicit owner approval.
 
 ## Content and verification
 
