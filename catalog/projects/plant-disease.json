@@ -1,0 +1,24 @@
+{
+  "title": "Plant Disease Detection",
+  "year": 2025,
+  "area": "Machine learning",
+  "role": "React interface and model integration · Team project",
+  "tools": [
+    "Computer vision",
+    "React",
+    "Machine learning"
+  ],
+  "cover": "plant.svg",
+  "caption": "Concept artwork",
+  "summary": "A web interface for exploring what a vision model sees in a photograph of a corn leaf.",
+  "sections": [
+    [
+      "From image to result",
+      "Our team worked on plant disease detection with a focus on corn. We needed a way to move from a photograph to a model prediction in the same interface."
+    ],
+    [
+      "My part",
+      "I worked on the React interface and connected it to the inference pipeline. The interface passes the selected image to the model and displays the prediction alongside the image."
+    ]
+  ]
+}

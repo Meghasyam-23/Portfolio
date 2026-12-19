@@ -1,0 +1,29 @@
+{
+  "title": "Air Drawing Recognition",
+  "year": 2025,
+  "area": "Machine learning",
+  "role": "Recognition pipeline · Team of two",
+  "tools": [
+    "Python",
+    "MediaPipe",
+    "CNN–LSTM",
+    "Kalman filtering"
+  ],
+  "cover": "gesture.png",
+  "caption": "Concept artwork",
+  "summary": "How can a computer recognize a sketch drawn in midair?",
+  "sections": [
+    [
+      "The gesture",
+      "A pinch starts a stroke. As the hand moves, MediaPipe tracks landmarks and the system records a sequence of positions. A Kalman filter smooths out small jumps in the signal."
+    ],
+    [
+      "Keeping time",
+      "The finished sketch shows the outline. The trajectory also tells us where the drawing began and which stroke came next. Our model combines a convolutional network for spatial features with an LSTM for the sequence."
+    ],
+    [
+      "What I worked on",
+      "I worked on the recognition pipeline in a two-person team. The design had to leave enough time for tracking, filtering and prediction while the person was still drawing."
+    ]
+  ]
+}
