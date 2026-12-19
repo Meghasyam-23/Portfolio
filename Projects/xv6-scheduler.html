@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>xv6 Process Scheduler — Meghasyam Peddireddy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles-new.css">
+    <link rel="stylesheet" href="../styles-project.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a href="/" class="logo">Meghasyam Peddireddy</a>
+            <button class="mobile-menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+            <ul class="nav-links">
+                <li><a href="/projects.html">Work</a></li>
+                <li><a href="/#about">About</a></li>
+                <li><a href="/#cv">CV</a></li>
+                <li><a href="mailto:syam@iastate.edu" class="cta-link">Get in touch</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="mobile-menu-overlay"></div>
+
+    <main>
+        <section class="project-hero">
+            <div class="section-container">
+                <div class="hero-breadcrumb">
+                    <a href="/projects.html">Work</a>
+                    <span>/</span>
+                    <span>xv6 Process Scheduler</span>
+                </div>
+
+                <h1 class="hero-title">xv6 Process Scheduler</h1>
+                <p class="hero-subtitle">
+                    Extended the xv6 RISC-V operating system kernel with custom system calls, scheduler logging, process priority management, and fair scheduling across three progressive projects in COM S 352.
+                </p>
+
+                <div class="hero-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Course</span>
+                        <span class="meta-value">COM S 352 — Operating Systems</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Role</span>
+                        <span class="meta-value">Kernel Engineer</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Team</span>
+                        <span class="meta-value">Solo</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Institution</span>
+                        <span class="meta-value">Iowa State University</span>
+                    </div>
+                </div>
+
+                <div class="hero-tech-stack">
+                    <span class="tech-badge">C</span>
+                    <span class="tech-badge">xv6 OS</span>
+                    <span class="tech-badge">RISC-V</span>
+                    <span class="tech-badge">Kernel Design</span>
+                    <span class="tech-badge">System Calls</span>
+                    <span class="tech-badge">Process Scheduling</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="project-section">
+            <div class="section-container">
+                <h2>The Challenge</h2>
+                <p>
+                    Modify a real operating system kernel to understand how processes are scheduled, how system calls bridge user space and kernel space, and how fairness and priority affect system behavior. The xv6 OS, a teaching operating system for RISC-V, provided the foundation for three progressively complex kernel modifications.
+                </p>
+                <p>
+                    Each project built on the last: starting with a simple user-space utility, escalating to implementing new system calls that hook into the kernel scheduler, and culminating in fair scheduling with priority adjustments and I/O-bound process handling.
+                </p>
+            </div>
+        </section>
+
+        <section class="project-section alt-bg">
+            <div class="section-container">
+                <h2>Project Breakdown</h2>
+                <div class="roles-grid">
+                    <div class="role-card">
+                        <h3>Project 1-A: Extended wc Utility</h3>
+                        <p>
+                            Modified the xv6 <code>wc</code> (word count) utility to also count digit characters in input. Added a fourth column to the output reporting the number of digits alongside lines, words, and characters. First exposure to modifying and building xv6 user-space programs.
+                        </p>
+                    </div>
+                    <div class="role-card">
+                        <h3>Project 1-B: Kernel System Calls</h3>
+                        <p>
+                            Implemented three new system calls directly in the xv6 kernel: <code>startLogging()</code> to enable scheduler event logging, <code>stopLogging()</code> to disable it, and <code>nice(pid, inc)</code> to adjust process priority. Required modifying kernel trap handling, the syscall dispatch table, and the process scheduler.
+                        </p>
+                    </div>
+                    <div class="role-card">
+                        <h3>Project 1-C: Fair Scheduling</h3>
+                        <p>
+                            Extended the scheduler to support fair process scheduling with priority awareness. Built user-space test programs including <code>fairtest</code> for verifying scheduling fairness, <code>nicetest</code> for validating priority adjustments, and <code>ioboundtest</code> for testing I/O-bound process behavior under the modified scheduler.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="project-section">
+            <div class="section-container">
+                <h2>System Architecture</h2>
+                <p>
+                    The modifications span the full xv6 stack: user-space test programs invoke new system calls that trap into the kernel, where the scheduler and logging infrastructure handle priority management and event tracking.
+                </p>
+                <div class="architecture-diagram">
+                    <div class="arch-layer">
+                        <h3>User Space</h3>
+                        <p>Test Programs</p>
+                        <ul>
+                            <li>wc (extended with digit counting)</li>
+                            <li>logtest &amp; logstress</li>
+                            <li>fairtest, nicetest, ioboundtest</li>
+                            <li>forphan &amp; dorphan</li>
+                        </ul>
+                    </div>
+                    <div class="arch-arrow">&darr;</div>
+                    <div class="arch-layer">
+                        <h3>System Call Interface</h3>
+                        <p>Kernel Trap Handler</p>
+                        <ul>
+                            <li>startLogging() &mdash; enable scheduler logs</li>
+                            <li>stopLogging() &mdash; disable scheduler logs</li>
+                            <li>nice(pid, inc) &mdash; adjust priority</li>
+                            <li>Syscall dispatch table updates</li>
+                        </ul>
+                    </div>
+                    <div class="arch-arrow">&darr;</div>
+                    <div class="arch-layer">
+                        <h3>Kernel Scheduler</h3>
+                        <p>Process Management</p>
+                        <ul>
+                            <li>Priority-aware scheduling</li>
+                            <li>Fair CPU time distribution</li>
+                            <li>I/O-bound process handling</li>
+                            <li>Scheduler event logging</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="project-section alt-bg">
+            <div class="section-container">
+                <h2>Key Technical Decisions</h2>
+
+                <div class="decision-group">
+                    <h3>1. Kernel-Level Logging via System Calls</h3>
+                    <p>
+                        Rather than always-on logging (which would flood output), implemented toggle-based logging through <code>startLogging()</code> and <code>stopLogging()</code> system calls. This lets test programs precisely control when scheduler events are captured.
+                    </p>
+                    <ul class="decision-list">
+                        <li>
+                            <strong>Why toggleable:</strong> Avoids noise from boot-time scheduling, focuses on test-relevant events
+                        </li>
+                        <li>
+                            <strong>Implementation:</strong> Global kernel flag checked in the scheduler loop before emitting log entries
+                        </li>
+                        <li>
+                            <strong>Benefit:</strong> Clean test output, easier validation of scheduling behavior
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="decision-group">
+                    <h3>2. nice() System Call for Priority Adjustment</h3>
+                    <p>
+                        Modeled after the Unix <code>nice</code> concept. The <code>nice(pid, inc)</code> call adjusts a process's scheduling priority by an increment value, allowing processes to voluntarily lower their priority or for the system to manage CPU allocation.
+                    </p>
+                    <ul class="decision-list">
+                        <li>
+                            <strong>Design:</strong> Takes a PID and increment, modifying the process's priority field in the proc struct
+                        </li>
+                        <li>
+                            <strong>Validation:</strong> Kernel validates PID exists and bounds-checks the resulting priority
+                        </li>
+                        <li>
+                            <strong>Impact:</strong> Scheduler uses priority to weight CPU time allocation
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="decision-group">
+                    <h3>3. Fair Scheduling with Priority Feedback</h3>
+                    <p>
+                        The default xv6 round-robin scheduler treats all processes equally. Extended it to account for process priority while maintaining fairness&mdash;no process starves regardless of its priority level.
+                    </p>
+                    <ul class="decision-list">
+                        <li>
+                            <strong>Fairness guarantee:</strong> Even low-priority processes receive minimum CPU time
+                        </li>
+                        <li>
+                            <strong>I/O awareness:</strong> I/O-bound processes don't lose priority for voluntarily yielding the CPU
+                        </li>
+                        <li>
+                            <strong>Testing:</strong> Validated with dedicated fairtest, nicetest, and ioboundtest programs
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="decision-group">
+                    <h3>4. Incremental Kernel Modifications</h3>
+                    <p>
+                        Each project phase built on the previous one rather than rewriting. This mirrors real kernel development: new features are layered onto a stable base.
+                    </p>
+                    <ul class="decision-list">
+                        <li>
+                            <strong>1-A:</strong> Learned the xv6 build system and user-space program structure
+                        </li>
+                        <li>
+                            <strong>1-B:</strong> Added syscall infrastructure and kernel-side logging
+                        </li>
+                        <li>
+                            <strong>1-C:</strong> Leveraged 1-B's syscalls to build and test fair scheduling
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="project-section">
+            <div class="section-container">
+                <h2>Results</h2>
+                <div class="results-grid">
+                    <div class="result-card">
+                        <div class="result-number">3</div>
+                        <div class="result-label">New System Calls</div>
+                        <p>startLogging, stopLogging, nice&mdash;fully integrated into the kernel</p>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-number">7+</div>
+                        <div class="result-label">Test Programs</div>
+                        <p>logtest, logstress, fairtest, nicetest, ioboundtest, forphan, dorphan</p>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-number">3</div>
+                        <div class="result-label">Project Phases</div>
+                        <p>Progressive complexity from user-space to kernel scheduler</p>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-number">RISC-V</div>
+                        <div class="result-label">Target Architecture</div>
+                        <p>Cross-compiled and tested on xv6 RISC-V platform</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="project-section alt-bg">
+            <div class="section-container">
+                <h2>What I Learned</h2>
+
+                <div class="lesson-card">
+                    <h3>1. The Kernel is Just Code</h3>
+                    <p>
+                        Before this project, the OS kernel felt like a black box. Modifying xv6's scheduler and syscall table demystified how processes are actually managed. Understanding trap frames, context switches, and the proc struct changed how I think about every program I write.
+                    </p>
+                </div>
+
+                <div class="lesson-card">
+                    <h3>2. System Calls Are the Contract</h3>
+                    <p>
+                        Implementing startLogging, stopLogging, and nice end-to-end&mdash;from user-space wrapper to kernel trap handler to scheduler logic&mdash;taught me exactly how the user/kernel boundary works. Every syscall is a carefully negotiated contract between user code and the kernel.
+                    </p>
+                </div>
+
+                <div class="lesson-card">
+                    <h3>3. Fairness is Hard</h3>
+                    <p>
+                        A "fair" scheduler is deceptively complex. Balancing priority, I/O-bound behavior, and CPU-bound workloads requires careful design. Simple round-robin is easy; fair scheduling with priority management demands rigorous testing.
+                    </p>
+                </div>
+
+                <div class="lesson-card">
+                    <h3>4. Build Systems Matter at the OS Level</h3>
+                    <p>
+                        Adding new programs to xv6 means modifying Makefiles, understanding cross-compilation for RISC-V, and managing dependencies between user-space and kernel code. The build system is as critical as the code itself.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="project-section">
+            <div class="section-container">
+                <h2>Links</h2>
+                <div class="links-grid">
+                    <a href="https://github.com/Meghasyam-23" target="_blank" class="link-card">
+                        <h3>GitHub Repository</h3>
+                        <p>Full source code and kernel modifications</p>
+                        <span class="link-arrow">&rarr;</span>
+                    </a>
+                    <a href="https://github.com/mit-pdos/xv6-riscv" target="_blank" class="link-card">
+                        <h3>xv6 RISC-V (MIT)</h3>
+                        <p>Original xv6 operating system source</p>
+                        <span class="link-arrow">&rarr;</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="project-navigation">
+            <div class="section-container">
+                <h2>Other Projects</h2>
+                <div class="nav-projects">
+                    <a href="roguelike.html" class="nav-project-card">
+                        <span class="nav-label">Systems</span>
+                        <h3>Roguelike Game Engine</h3>
+                        <p>Dungeon-based game engine in C/C++</p>
+                        <span class="arrow">&rarr;</span>
+                    </a>
+                    <a href="compliance-engine.html" class="nav-project-card">
+                        <span class="nav-label">Backend</span>
+                        <h3>Compliance Engine</h3>
+                        <p>Rule evaluation with deterministic logic</p>
+                        <span class="arrow">&rarr;</span>
+                    </a>
+                    <a href="cyclone-connect.html" class="nav-project-card">
+                        <span class="nav-label">Mobile</span>
+                        <h3>Cyclone Connect</h3>
+                        <p>Award-winning Android app</p>
+                        <span class="arrow">&rarr;</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="section-container">
+                <h2>Let's talk</h2>
+                <p>
+                    Interested in operating systems, kernel development, or low-level systems programming? Let's connect.
+                </p>
+                <div class="cta-links">
+                    <a href="mailto:syam@iastate.edu" class="contact-link">
+                        <span class="contact-icon">&#9993;</span>
+                        syam@iastate.edu
+                    </a>
+                    <a href="https://linkedin.com/in/meghasyam-peddireddy" target="_blank" class="contact-link">
+                        <span class="contact-icon">in</span>
+                        LinkedIn
+                    </a>
+                    <a href="https://github.com/Meghasyam-23" target="_blank" class="contact-link">
+                        <span class="contact-icon">&#9671;</span>
+                        GitHub
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 Meghasyam Peddireddy</p>
+            <div class="footer-divider">&bull;</div>
+            <p>Designed & built with intention</p>
+        </div>
+    </footer>
+
+    <script src="../main-new.js"></script>
+</body>
+</html>

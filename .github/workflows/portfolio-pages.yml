@@ -1,0 +1,53 @@
+name: Publish portfolio to Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      approved:
+        type: boolean
+        description: Publish the reviewed site and its approved public CV
+        required: true
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: portfolio-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && inputs.approved
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Build the catalog in a fresh output directory
+        run: |
+          test ! -e site
+          node catalog/build.mjs --release
+          node scripts/check-site.mjs
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site/
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Publish the static artifact
+        id: publish
+        uses: actions/deploy-pages@v4

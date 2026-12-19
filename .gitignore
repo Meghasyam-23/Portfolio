@@ -1,1 +1,22 @@
 .claude/
+.DS_Store
+.Rhistory
+.env*
+.idea/
+.vscode/
+*.log
+.cache/
+node_modules/
+dist/
+build/
+.next/
+out/
+
+# The catalog builds the Pages artifact locally and in CI.
+/site/
+/Portfolio-preview.zip
+
+# Private documents stay local. Only the selected public PDF belongs in the catalog.
+/catalog/media/CV/
+/catalog/public/*.pdf
+!/catalog/public/Meghasyam_Peddireddy_CV_Public.pdf
