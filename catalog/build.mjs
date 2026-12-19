@@ -53,7 +53,7 @@ for(const folder of Object.keys(types)){
     if(!!p.before!==!!p.after)throw Error('Provide both comparison images in '+file);
     for(const key of ['video','cover','before','after'])if(p[key])media(p[key]);
     for(const [,url] of p.links||[])if(!/^https?:\/\//.test(url))throw Error('Invalid link in '+file);
-    entries.push({...p,slug,folder,url:folder+'/'+slug+'/index.html'});
+    entries.push({...p,slug,folder,url:folder+'/'+slug+'/'});
   }
 }
 const sections={...types,about:'About'};
@@ -82,9 +82,9 @@ function page(path,title,active,content,theme=''){
   const root='../'.repeat(path.split('/').length-1);
   const nav=Object.entries(sections).map(([folder,label])=>{
     const name=folder==='film'?'Film<span class="nav-full">&nbsp;&amp; Color</span>':e(label);
-    return `<a ${active===folder?'aria-current="page"':''} aria-label="${e(label)}" href="${root}${folder}/index.html"><span class="nav-word" aria-hidden="true"><span>${name}</span></span></a>`;
+    return `<a ${active===folder?'aria-current="page"':''} aria-label="${e(label)}" href="${root}${folder}/"><span class="nav-word" aria-hidden="true"><span>${name}</span></span></a>`;
   });
-  nav.splice(2,0,`<a class="logo" href="${root}index.html" aria-label="${e(person.name)} home">${mark}</a>`);
+  nav.splice(2,0,`<a class="logo" href="${root||'./'}" aria-label="${e(person.name)} home">${mark}</a>`);
   files.set(path,`<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -149,7 +149,7 @@ const posters=new Map([
 // These four destinations stay independent of the number of projects.
 const arrow=`<svg class="out-arrow" aria-hidden="true" viewBox="0 0 28 28"><path d="M2 26 26 2M3 2h23v23"/></svg>`;
 const homeTiles=Object.entries(sections).map(([folder,title])=>`
-  <a class="tile" href="${folder}/index.html">
+  <a class="tile" href="${folder}/">
     <div class="still">${photo(person.homeCovers[folder],'','','loading="lazy" fetchpriority="low"','(max-width: 740px) 90vw, 50vw')}</div>
     <h3>${e(title)} ${arrow}</h3>
   </a>`).join('');
@@ -159,7 +159,7 @@ page('index.html','','home',`
   ${homeClip?`<video playsinline muted loop preload="metadata" src="${media(person.opening)}"></video><button id="movie">Play clip</button>`:openingPhoto()}
   <div class="intro">
     <h1><span>${e(person.name.split(' ')[0])}</span><br><span>${e(person.name.split(' ').slice(1).join(' '))}</span></h1>
-    <div><a href="projects/index.html">Software</a> <i>/</i> <a href="research/index.html">Research</a> <i>/</i> <a href="film/index.html">Film &amp; Color</a></div>
+    <div><a href="projects/">Software</a> <i>/</i> <a href="research/">Research</a> <i>/</i> <a href="film/">Film &amp; Color</a></div>
   </div>
   <div class="herofoot micro">
     <a href="#selected">Explore work <svg aria-hidden="true" viewBox="0 0 16 26"><path d="M8 1v23M1 17l7 7 7-7"/></svg></a>
@@ -213,7 +213,7 @@ function projectDeck(){
   </section>`;
 }
 page('projects/index.html','Projects','projects',`${projectDeck()}<section id="catalog" class="pad">
-<a class="to-deck micro" href="index.html" hidden>← Project loop</a>
+<a class="to-deck micro" href="./" hidden>← Project loop</a>
 <div class="head"><h1>Projects<sup>${n(projects.length)}</sup></h1>${star}</div>
 <div class="tools">
 <div class="filters" role="group" aria-label="Project category">${['All',...filters].map((v,i)=>`<button aria-pressed="${!i}" data-category="${e(i?v:'')}">${e(v)}</button>`).join('')}</div>
@@ -248,7 +248,7 @@ function comparison(before,after,root,demo=false){
 }
 page('about/index.html','About','about',`<section class="pad"><div class="head"><h1>About</h1>${star}</div>
 <div class="about">${photo(variant('portrait',800),'../',person.name,'fetchpriority="high"','(max-width: 740px) 90vw, 36vw')}
-<div><div class="line micro"><span>Meghasyam Peddireddy</span></div><h2>${e(person.intro)}</h2><p>${e(person.about)}</p><div class="links" id="cv"><a class="under" href="../projects/index.html">Browse projects →</a>${profileLinks('../',true)}</div></div></div>
+<div><div class="line micro"><span>Meghasyam Peddireddy</span></div><h2>${e(person.intro)}</h2><p>${e(person.about)}</p><div class="links" id="cv"><a class="under" href="../projects/">Browse projects →</a>${profileLinks('../',true)}</div></div></div>
 <div class="background" id="experience"><h2>Background</h2>${person.background.map(([year,role,place])=>`<div><span class="micro">${e(year)}</span><h3>${e(role)}</h3><p>${e(place)}</p></div>`).join('')}</div></section>`);
 
 
@@ -257,12 +257,12 @@ for(const item of entries){
   const list=collection(folder),at=list.indexOf(item);
   const next=list[(at+1)%list.length];
   const trail=types[folder];
-  const back=folder==='projects'?'../index.html?slide='+item.slug:'../index.html';
+  const back=folder==='projects'?'../?slide='+item.slug:'../';
   const titleBlock=`<div class="line micro trail"><a data-back href="${back}">← ${trail}</a><span>${e(area)} &nbsp; / &nbsp; ${date(item)}</span></div>
   <div class="head ${title.length>16?'long':''}"><h1>${e(title)}</h1>${star}</div>`;
   const fig=item.video?`<video controls playsinline preload="metadata" ${item.cover?'poster="../../'+media(item.cover)+'"':''} src="../../${media(item.video)}"></video>`:image(item,'../../','loading="lazy"','94vw');
   const frame=item.cover||item.video?`<figure>${fig}<figcaption class="smallrow micro"><span>${e(item.caption)}</span><span>${e(item.status||role)}</span></figcaption></figure>`:'';
-  page(item.url,title,folder,`<article class="pad detail">
+  page(item.url+'index.html',title,folder,`<article class="pad detail">
   ${titleBlock}
   <div class="abstract"><h2>${e(summary)}</h2>
   <div class="meta">${[item.status&&['Status',item.status],['Role',role],tools?.length&&['Tools',tools?.join(' · ')],item.paper&&['Paper',item.paper],item.authors?.length&&['Authors',item.authors?.join(', ')]].filter(Boolean).map(([k,v])=>`<div><span class="micro">${k}</span>${e(v)}</div>`).join('')}
@@ -296,7 +296,7 @@ function redirect(path,root,target){
 <title>Projects — ${e(person.name)}</title></head>
 <body><main><a href="${href}">Continue to Projects</a></main></body></html>`);
 }
-redirect('projects.html','','projects/index.html');
+redirect('projects.html','','projects/');
 const legacyProjects={
   'air-drawing':'air-drawing',
   'ames-nocturne':'ames-nocturne',
@@ -309,7 +309,7 @@ const legacyProjects={
 };
 for(const [old,slug] of Object.entries(legacyProjects)){
   const project=projects.find(item=>item.slug===slug);
-  redirect('Projects/'+old+'.html','../',project?.url??'projects/index.html');
+  redirect('Projects/'+old+'.html','../',project?.url??'projects/');
 }
 for(const file of ['inter-tight.woff2','instrument-serif.woff2','inter-tight-OFL.txt','instrument-serif-OFL.txt'])media(file);
 const manifest='.generated.json';

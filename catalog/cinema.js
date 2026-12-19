@@ -4,7 +4,7 @@
 function followLegacyAnchor(){
   const hash=location.hash;
   if(['#about','#experience','#cv'].includes(hash)){
-    location.replace('about/index.html'+(hash==='#about'?'':hash));
+    location.replace('about/'+(hash==='#about'?'':hash));
   }
 }
 followLegacyAnchor();
