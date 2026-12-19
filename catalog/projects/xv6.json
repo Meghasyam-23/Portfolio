@@ -1,0 +1,24 @@
+{
+  "title": "xv6 Process Scheduler",
+  "year": 2025,
+  "area": "Systems",
+  "role": "Operating systems coursework",
+  "tools": [
+    "C",
+    "xv6",
+    "Operating systems"
+  ],
+  "cover": "xv6.svg",
+  "caption": "Concept artwork",
+  "summary": "When several processes are ready, which one gets the next slice of CPU time?",
+  "sections": [
+    [
+      "Sharing a processor",
+      "This coursework explored how the xv6 teaching operating system chooses a process to run. The interesting case is a mix of jobs that need sustained CPU time and jobs that often wait for input."
+    ],
+    [
+      "Reading a schedule",
+      "A sequence of scheduling decisions shows who ran, who waited and how long each process held the CPU. Looking at that order makes the effect of a priority rule easier to see."
+    ]
+  ]
+}

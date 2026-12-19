@@ -1,0 +1,26 @@
+{
+  "title": "The Cinematic Almanac",
+  "year": 2023,
+  "area": "Web apps",
+  "role": "Full-stack development · Team of two",
+  "tools": [
+    "React",
+    "Bootstrap",
+    "Node.js",
+    "Express",
+    "MongoDB"
+  ],
+  "cover": "cinema.svg",
+  "caption": "Concept artwork",
+  "summary": "A multilingual film catalog for browsing movies and watching trailers.",
+  "sections": [
+    [
+      "Finding a film",
+      "A visitor can move from a collection to a film’s details and trailer without leaving the app. The catalog brings films in different languages into the same browsing experience."
+    ],
+    [
+      "Across the stack",
+      "We built the interface in React and Bootstrap. A Node.js and Express backend connects the application to MongoDB."
+    ]
+  ]
+}

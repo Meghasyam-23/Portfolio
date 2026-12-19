@@ -1,0 +1,23 @@
+{
+  "title": "Ames Nocturne",
+  "year": null,
+  "area": "Games",
+  "role": "Archived game project",
+  "tools": [
+    "Unity",
+    "C#"
+  ],
+  "cover": "ames.svg",
+  "caption": "Concept artwork",
+  "summary": "A 2D action-adventure game set in a world of procedurally generated dungeons.",
+  "sections": [
+    [
+      "After dark",
+      "The project explores how a changing dungeon layout can make a familiar place feel different on another visit. The game takes place at night, with navigation and spatial puzzles at the center of play."
+    ],
+    [
+      "Building the world",
+      "I used Unity and C# for the 2D world and its game logic. The project shares its interest in procedural spaces with my terminal-based roguelike."
+    ]
+  ]
+}

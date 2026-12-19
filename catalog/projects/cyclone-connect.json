@@ -1,0 +1,23 @@
+{
+  "title": "Cyclone Connect",
+  "year": 2023,
+  "area": "Mobile apps",
+  "role": "Front-end development · Team project",
+  "tools": [
+    "Android",
+    "Java"
+  ],
+  "cover": "cyclone.svg",
+  "caption": "Concept artwork",
+  "summary": "An Android app that gathers everyday campus services for Iowa State students.",
+  "sections": [
+    [
+      "On campus",
+      "Students switch between academic tools and everyday utilities throughout the day. Our team brought those services together in a single Android app."
+    ],
+    [
+      "My part",
+      "I focused on the front end in Java. The challenge was to make different services feel familiar as students moved from one screen to another."
+    ]
+  ]
+}
