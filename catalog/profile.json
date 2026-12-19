@@ -1,0 +1,29 @@
+{
+  "name": "Meghasyam Peddireddy",
+  "email": "meghasyam.peddireddy@gmail.com",
+  "scholar": "https://scholar.google.com/citations?user=nkWQVPoAAAAJ&hl=en&oi=ao",
+  "intro": "I build software, study how AI reads code, and shoot and color grade films.",
+  "about": "I studied computer science at Iowa State University, with minors in data science and applied artificial intelligence. I like working on problems I can see in motion, from a hand sketching in midair to an app picking up where a workout left off.",
+  "opening": "Hero/Monument-Valley-Hero -5K.webp",
+  "openingCaption": "Monument Valley",
+  "openingAlt": "Meghasyam Peddireddy in front of the sunlit road and sandstone buttes of Monument Valley.",
+  "homeCovers": {
+    "projects": "gesture.png",
+    "research": "glass.png",
+    "film": "Hero/Monument-Valley-Hero -5K.webp",
+    "about": "portrait.webp"
+  },
+  "indexPreview": "air-drawing",
+  "cv": "CV/Meghasyam-Peddireddy-CV.pdf",
+  "links": [
+    ["GitHub", "https://github.com/Meghasyam-23"],
+    ["LinkedIn", "https://www.linkedin.com/in/meghasyam-peddireddy"]
+  ],
+  "background": [
+    ["2026", "MLIRBench", "Compiler research at Iowa State University"],
+    ["2026", "B.S. in Computer Science", "Iowa State University"],
+    ["2025 – 2026", "AI Club", "Co-founder, vice president and treasurer"],
+    ["2024 – 2026", "Desktop Support Technician", "Iowa State University"],
+    ["2024", "Computer Lab Monitor", "Iowa State University"]
+  ]
+}

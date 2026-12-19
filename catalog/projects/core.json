@@ -1,0 +1,26 @@
+{
+  "title": "Core",
+  "year": 2026,
+  "area": "Mobile apps",
+  "role": "Independent developer",
+  "tools": [
+    "iOS",
+    "Swift",
+    "SwiftUI",
+    "SwiftData"
+  ],
+  "cover": "core.svg",
+  "caption": "Concept artwork",
+  "summary": "An iPhone app that brings workouts, nutrition and habits into one daily record.",
+  "sections": [
+    [
+      "The interruption",
+      "A workout rarely happens in one uninterrupted session. If I leave midway through a set, I want to return to the exercise and repetitions I already recorded."
+    ],
+    [
+      "Saving a session",
+      "I use SwiftUI for the screens and SwiftData to keep the workout state between visits. A session can resume from the saved record. Migration tests check that older records still load when the data model changes."
+    ]
+  ],
+  "status": "In development"
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Roguelike Game Engine",
+  "year": 2025,
+  "area": "Games",
+  "role": "Game systems · Coursework",
+  "tools": [
+    "C",
+    "C++",
+    "ncurses",
+    "Dijkstra"
+  ],
+  "cover": "roguelike.svg",
+  "caption": "Concept artwork",
+  "summary": "A terminal dungeon crawler that generates a new map and finds routes through it.",
+  "sections": [
+    [
+      "A changing map",
+      "Each dungeon needs a layout and a way for characters to navigate it. The game generates rooms and passages, then uses Dijkstra’s algorithm to calculate paths through the level."
+    ],
+    [
+      "Inside the terminal",
+      "The game runs in C and C++. The ncurses interface draws the map as characters, and save support lets the player return to the same dungeon."
+    ]
+  ]
+}

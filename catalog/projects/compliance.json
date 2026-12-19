@@ -1,0 +1,26 @@
+{
+  "title": "Compliance Rules Engine",
+  "year": 2025,
+  "area": "Systems",
+  "role": "Backend development",
+  "tools": [
+    "Java",
+    "Spring Boot",
+    "PostgreSQL",
+    "Docker",
+    "AWS"
+  ],
+  "cover": "compliance.svg",
+  "caption": "Concept artwork",
+  "summary": "A rules service that can explain why a record passed or failed a check.",
+  "sections": [
+    [
+      "Making the decision",
+      "A rule might require a field or restrict a value to a range. The Java service applies those checks to the supplied record and returns the decision."
+    ],
+    [
+      "Explaining the result",
+      "A separate language model turns the outcome into an explanation. Keeping that step separate means a change in wording leaves the underlying decision intact."
+    ]
+  ]
+}

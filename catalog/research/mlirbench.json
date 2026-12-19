@@ -1,0 +1,19 @@
+{
+  "title": "MLIRBench",
+  "year": 2026,
+  "area": "Compiler research",
+  "role": "Co-author · LLM reasoning",
+  "tools": ["MLIR", "Python", "Model evaluation", "Docker"],
+  "cover": "glass.png",
+  "caption": "Concept artwork",
+  "summary": "Can a model tell two programs apart and still get their outputs wrong?",
+  "paper": "MLIRBench — A Benchmark and Dataset for Compiler and Hardware-Aware Reasoning",
+  "authors": ["Pranava Sai Maganti", "Meghasyam Peddireddy", "Muzakker Hossain", "Kaining Gao", "Farhan Ahmed", "Ali Jannesari"],
+  "links": [["Read the paper", "https://arxiv.org/abs/2611.14881"], ["Figures and methods", "https://arxiv.org/html/2611.14881v1"]],
+  "sections": [
+    ["The question", "Two programs can look almost identical and produce different results. We asked language models to judge whether program pairs behaved the same and to predict what the programs would actually do."],
+    ["My contribution", "I worked on the reasoning agent, including prompts for different MLIR dialects and validation of structured responses. The model made its predictions without seeing the execution results."],
+    ["What we found", "Across nine models and 1,768 program pairs, a correct classification did not guarantee a correct prediction of the output. Figure 3 separates classification accuracy from the scores for predicted behavior and explanations."],
+    ["Scope", "The benchmark covers two dialects and uses a fixed input set for each program pair. Matching results for those inputs cannot establish that the programs behave identically for every possible input."]
+  ]
+}
