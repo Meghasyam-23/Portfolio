@@ -15,7 +15,10 @@ let cvLinks = 0;
 function checkRef(path, ref) {
   const url = new URL(ref, origin + path);
   if (url.origin !== new URL(origin).origin) return;
-  const target = decodeURIComponent(url.pathname.slice(1));
+  let target = decodeURIComponent(url.pathname.slice(1));
+  // Pages link to folders; the host serves each folder's index.html.
+  if (target === '' || target.endsWith('/')) target += 'index.html';
+  assert(!/(^|\/)index\.html([?#]|$)/.test(ref), path + ' links to ' + ref + ' instead of its folder');
   assert(files.has(target), path + ' links to a missing or incorrectly cased file ' + target);
   if (url.hash) {
     const id = decodeURIComponent(url.hash.slice(1));
