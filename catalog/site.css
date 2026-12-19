@@ -46,8 +46,6 @@ body:not(.home,.show-gallery) .nav:before{
 .pad,footer{padding-inline:var(--m)}
 .head{margin:clamp(30px,3.2vw,75px) 0 clamp(28px,3vw,75px);gap:2.5vw}
 .head sup{display:inline-block;letter-spacing:0;vertical-align:top;color:var(--red);font-size:clamp(15px,1.45vw,34px);margin:.48em 0 0 .7em}
-.star{width:min(6.5vw,135px);color:var(--red);transition:transform 1s cubic-bezier(.2,.7,.1,1);flex:none}
-.star:hover{transform:rotate(90deg)}
 .line{border-top:1px solid #221f1a85;padding-top:1em;align-items:baseline}
 .line>span:first-child,.smallrow span:first-child,.trail a,.meta .micro{color:var(--red)}
 .smallrow{padding:.94em 0;gap:12px;color:var(--tone)}
@@ -178,6 +176,32 @@ aside{position:sticky;top:calc(var(--bar) + 24px)}
 .smallrow label.under{position:relative}
 #sample{position:absolute;top:0;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0}
 #notice{font-size:.88em;color:var(--tone)}
+/* The Film page */
+.lede{max-width:46ch;font-size:clamp(18px,1.55vw,34px);margin:-.3em 0 clamp(30px,3vw,64px)}
+.film-tools{margin-bottom:clamp(10px,1vw,24px)}
+.film-group{margin-top:clamp(44px,5vw,120px)}
+.film-group>.line{margin-bottom:1.2em}
+.reel-frame{aspect-ratio:2.34}
+.play{position:absolute;left:1.3em;bottom:1.2em;display:flex;align-items:center;gap:.8em;color:#fff9ed;font-weight:520}
+.play i{display:grid;place-items:center;width:2.7em;height:2.7em;border-radius:50%;background:var(--paper);color:var(--ink);font-style:normal;font-size:.8em}
+.film-feature,.grade{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start}
+.film-feature{margin-top:1.4em}
+.film h3 a:hover{color:var(--red)}
+.film-feature p,.grade p{margin-top:0;font-size:clamp(17px,1.35vw,30px);margin-bottom:1em}
+.film-feature .meta,.grade .meta{margin-bottom:1em}
+.grade{grid-template-columns:1.55fr 1fr;gap:4vw}
+.grade>div h3{margin-bottom:.4em}
+.grade .split{margin:0;aspect-ratio:1.6}
+.film .selection.more{margin-top:4vw;grid-template-columns:repeat(3,1fr)}
+.stills{columns:3;column-gap:18px}
+.stills figure{break-inside:avoid;margin-bottom:18px}
+.stills img{height:auto}
+.stills figcaption{margin-top:.6em;color:var(--tone)}
+.note-row{display:grid;grid-template-columns:3em minmax(0,1fr) auto 1.2em;gap:1.2vw;align-items:center;padding:clamp(18px,1.7vw,40px) 0;border-bottom:var(--line);transition:color .25s}
+.note-row:hover,.note-row:focus-visible{color:var(--red)}
+.note-row small,.note-row time,.note-row .cat{color:var(--tone)}
+.note-row .cat{display:block;font-size:.85em;margin-top:.2em}
+.note-row:hover .arrow{transform:translate(2px,-2px)}
 @media(max-width:1050px){
   #catalog .tools{display:block}
   .filters{justify-content:start;gap:0 2.7vw;padding-bottom:4px}
@@ -191,6 +215,15 @@ aside{position:sticky;top:calc(var(--bar) + 24px)}
   .meta>div:not(.links){grid-template-columns:4.9em 1fr}
 }
 @media(max-width:740px){
+  .film-feature,.grade{display:block}
+  .grade .meta,.film-feature .meta{margin-top:1em}
+  .film .selection.more{grid-template-columns:1fr}
+  .stills{columns:2;column-gap:12px}
+  .stills figure{margin-bottom:12px}
+  .note-row{grid-template-columns:2em minmax(0,1fr) 1em;gap:12px}
+  .note-row time{display:none}
+  .film-tools{display:block}
+  .film-tools>.micro{display:block;padding:4px 0}
   :root{--m:5vw;--bar:66px}
   .logo{width:clamp(39px,11vw,56px)}
   .nav nav{font-size:clamp(11px,3.15vw,14px);margin-inline:-3vw}
@@ -203,8 +236,6 @@ aside{position:sticky;top:calc(var(--bar) + 24px)}
   h1,.head h2{font-size:17.2vw}
   .head.long h1{font-size:13.4vw}
   .detail .head{align-items:start}
-  .detail .star{margin-top:.35em}
-  .star{width:10vw}
   .micro{font-size:10px}
   .filters{gap:0 1.25em}
   .filters button{min-height:34px}
@@ -247,7 +278,6 @@ aside{position:sticky;top:calc(var(--bar) + 24px)}
   .split{aspect-ratio:1}
   .split img{object-position:78% 50%}
 }
-@media(max-width:570px){.nav-full{display:none}}
 @media(max-aspect-ratio:9/10){
   .hero img,.hero>video{object-position:83% 11%}
   .hero:after{background:linear-gradient(#110d168c,transparent 21%,transparent 39%,#100b1587 65%,#100b159d 77%,#100b15af)}

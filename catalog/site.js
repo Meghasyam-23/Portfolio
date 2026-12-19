@@ -115,6 +115,12 @@ if(one('[data-back]')&&params.has('loop')){
 }else if(one('[data-back]')&&params.size&&!params.has('slide')){
   all('[data-back], a.next').forEach(a=>a.search=params.toString());
 }
+// Film page tabs show one group of work at a time.
+const shows=all('[data-show]');
+for(const b of shows)b.onclick=()=>{
+  for(const t of shows)t.setAttribute('aria-pressed',t===b);
+  for(const g of all('[data-group]'))g.hidden=!!b.dataset.show&&g.dataset.group!==b.dataset.show;
+};
 for(const slider of all('.split input'))slider.oninput=()=>slider.parentNode.style.setProperty('--cut',slider.value+'%');
 const pickFile=one('#sample');
 if(pickFile){

@@ -31,7 +31,7 @@ To hide an entry, set `draft` to `true` and build again. Drafts remain in the so
 
 ## Arrange the homepage
 
-The homepage has four links in order. **Projects**, **Research**, **Film & Color** and **About** each open their own section. Adding or hiding a project only changes the collection. The first project preview in the Index is set by `indexPreview` in [profile.json](profile.json). If that project is hidden, the first available project takes its place.
+The homepage has four links in order. **Projects**, **Research**, **Film** (titled Film & Color) and **About** each open their own section. Adding or hiding a project only changes the collection. The first project preview in the Index is set by `indexPreview` in [profile.json](profile.json). If that project is hidden, the first available project takes its place.
 
 Scroll down or choose **Explore work** for the four-tile staircase. Scroll in either direction to move through the frames, or click **Scroll down** to advance one step. Select any image or title to open that section. **Contact** jumps straight to your email.
 
@@ -48,7 +48,7 @@ Update `email` and `scholar` in [profile.json](profile.json) to change the conta
 ## Add research or film
 
 - `node build.mjs new research paper-name` creates a draft with a paper title and author list. Add the paper URL to `links`.
-- `node build.mjs new film film-name` creates a draft with an optional `video` filename. Use `before` and `after` for two matching frames, or leave both empty. The first finished film replaces the sample comparison. “Try a still” only previews a file in the browser.
+- `node build.mjs new film film-name` creates a draft film. Set `kind` to `film`, `grade` or `note`, and add photos to `film/_stills.json`. [film/README.md](film/README.md) lists what to pick for each group. The first finished item replaces the sample comparison. “Try a still” only previews a file in the browser.
 
 Use the same draft and build steps as for projects. Each collection sorts by year, newest first, then alphabetically.
 
